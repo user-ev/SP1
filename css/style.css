@@ -1,0 +1,71 @@
+@import url('imports/variables.css');
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.49/dist/tabler-icons.min.css');
+
+* {
+    box-sizing: border-box;
+    margin:0;
+}
+
+body {
+
+}
+
+a {
+    transition:all ease 0.5s;
+}
+
+header {
+    position:sticky;
+    top:0px;
+    width:100vw;
+    height:80px;
+    padding:0px 40px;
+    background-color: var(--header);
+    color:var(--header-text);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+    header nav {
+        height:100%;
+        display:flex;
+        gap:20px;
+    }
+
+        header nav a {
+            height:100%;
+            font-family: var(--font-mono);
+            color:var(--header-text);
+            text-decoration: none;
+            border-top:0px solid transparent;
+            border-bottom:0px solid transparent;
+            display:flex;
+            align-items:center;
+        }
+
+            header nav a:nth-of-type(1):hover {
+                border-top:7px solid #F4D787;
+                border-bottom:7px solid #F4D787;
+            }
+
+            header nav a:nth-of-type(2):hover {
+                border-top:7px solid #E79C75;
+                border-bottom:7px solid #E79C75;
+            }
+
+            header nav a:nth-of-type(3):hover {
+                border-top:7px solid #F2B5A3;
+                border-bottom:7px solid #F2B5A3;
+            }
+
+            header nav a:nth-of-type(4):hover {
+                border-top:7px solid #93BDBB;
+                border-bottom:7px solid #93BDBB;
+            }
+
+            header nav a:nth-of-type(5):hover {
+                border-top:7px solid #BFAF5A;
+                border-bottom:7px solid #BFAF5A;
+            }
