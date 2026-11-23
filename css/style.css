@@ -1,5 +1,6 @@
 @import url('imports/variables.css');
 @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet');
 @import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.49/dist/tabler-icons.min.css');
 
 * {
@@ -8,7 +9,7 @@
 }
 
 body {
-
+    font-family:var(--font-sans);
 }
 
 a {
@@ -17,10 +18,11 @@ a {
 
 header {
     position:sticky;
+    z-index:100;
     top:0px;
     width:100vw;
-    height:80px;
-    padding:0px 40px;
+    height:5rem;
+    padding:0px 2.5rem;
     background-color: var(--header);
     color:var(--header-text);
     display:flex;
@@ -31,7 +33,7 @@ header {
     header nav {
         height:100%;
         display:flex;
-        gap:20px;
+        gap:1.5rem;
     }
 
         header nav a {
@@ -39,33 +41,147 @@ header {
             font-family: var(--font-mono);
             color:var(--header-text);
             text-decoration: none;
-            border-top:0px solid transparent;
-            border-bottom:0px solid transparent;
+            border-top:0 solid transparent;
+            border-bottom:0 solid transparent;
             display:flex;
             align-items:center;
         }
 
             header nav a:nth-of-type(1):hover {
-                border-top:7px solid #F4D787;
-                border-bottom:7px solid #F4D787;
+                border-top:0.5rem solid #F4D787;
+                border-bottom:0.5rem solid #F4D787;
             }
 
             header nav a:nth-of-type(2):hover {
-                border-top:7px solid #E79C75;
-                border-bottom:7px solid #E79C75;
+                border-top:0.5rem solid #E79C75;
+                border-bottom:0.5rem solid #E79C75;
             }
 
             header nav a:nth-of-type(3):hover {
-                border-top:7px solid #F2B5A3;
-                border-bottom:7px solid #F2B5A3;
+                border-top:0.5rem solid #F2B5A3;
+                border-bottom:0.5rem solid #F2B5A3;
             }
 
             header nav a:nth-of-type(4):hover {
-                border-top:7px solid #93BDBB;
-                border-bottom:7px solid #93BDBB;
+                border-top:0.5rem solid #93BDBB;
+                border-bottom:0.5rem solid #93BDBB;
             }
 
             header nav a:nth-of-type(5):hover {
-                border-top:7px solid #BFAF5A;
-                border-bottom:7px solid #BFAF5A;
+                border-top:0.5rem solid #BFAF5A;
+                border-bottom:0.5rem solid #BFAF5A;
             }
+
+section {
+    width:100vw;
+    max-width:1440px;
+    height:auto;
+    margin:auto;
+    padding:2rem;
+}
+
+.hero-cards {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:1rem;
+    grid-template-areas:
+        "explore explore"
+        "exhibit exhibit"
+        "star burst"
+        "event event"
+        "hours hours";
+}
+
+.explore { grid-area: explore; background:#BFAF5A; }
+.exhibit { grid-area: exhibit; background:#F2B5A3; }
+.star { grid-area: star; background:#21607F; }
+.burst { grid-area: burst; background:#E79C75; }
+.event {grid-area: event; background:#93BDBB;}
+.hours { grid-area: hours; background:#F4D787; }
+
+    .hero-cards .card {
+        transition:all ease 0.5s;
+        display: flex;
+        flex-direction: column;
+        min-height: 14rem;
+        padding: 1.5rem;
+        border-radius: 0.5rem;
+    }
+
+        .star, .burst {
+            align-items:center;
+            justify-content:center;
+        }
+
+        .star .ti,
+        .burst .ti {
+            font-size:4rem;
+        }
+
+    .card p:last-child {
+        margin-top: auto;
+        margin-bottom: 0;
+        }
+
+        .hero-cards .card:hover {
+            transform:scale(1.02,1.02);
+        }
+
+.home-info {
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:1rem;
+    grid-template-areas: 
+        "img"
+        "title"
+        "p1"
+        "p2";
+}
+
+.home-info img {grid-area: img; width:100%; height:auto; border-radius:0.5rem;}
+.home-info h3 {grid-area: title; font-size:2rem;}
+.home-info p:first-of-type {grid-area: p1;}
+.home-info p:last-of-type {grid-area: p2;}
+
+footer {
+    background-color: var(--header);
+    color:var(--header-text);
+    width:100vw;
+    min-height:14rem;
+}
+
+@media only screen and (min-width: 600px) {
+    .hero-cards {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-areas:
+        "explore explore exhibit"
+        "event   event   exhibit"
+        "star    hours   burst";
+    }
+
+    .home-info {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: 
+            "img img"
+            "title title"
+            "p1 p2";
+    }
+} 
+
+@media only screen and (min-width: 768px) {
+    .hero-cards {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-areas:
+        "explore explore exhibit star"
+        "burst   event   exhibit hours";
+    }
+
+    .home-info {
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-areas: 
+            "img title title"
+            "img p1 p2";
+    }
+
+/*    .home-info img {width:auto; height:100%;} */
+}
