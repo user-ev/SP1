@@ -10,10 +10,15 @@
 
 body {
     font-family:var(--font-sans);
+    background-color: var(--background);
 }
 
 a {
     transition:all ease 0.5s;
+}
+
+h3 {
+    font-family: var(--font-mono);
 }
 
 header {
@@ -29,6 +34,11 @@ header {
     align-items:center;
     justify-content:space-between;
 }
+
+    header img {
+        width:173px;
+        height:46px;
+    }
 
     header nav {
         height:100%;
@@ -48,28 +58,33 @@ header {
         }
 
             header nav a:nth-of-type(1):hover {
-                border-top:0.5rem solid #F4D787;
-                border-bottom:0.5rem solid #F4D787;
+                color:var(--yellow);
+                border-top:0.5rem solid var(--yellow);
+                border-bottom:0.5rem solid var(--yellow);
             }
 
             header nav a:nth-of-type(2):hover {
-                border-top:0.5rem solid #E79C75;
-                border-bottom:0.5rem solid #E79C75;
+                color:var(--orange);
+                border-top:0.5rem solid var(--orange);
+                border-bottom:0.5rem solid var(--orange);
             }
 
             header nav a:nth-of-type(3):hover {
-                border-top:0.5rem solid #F2B5A3;
-                border-bottom:0.5rem solid #F2B5A3;
+                color:var(--pink);
+                border-top:0.5rem solid var(--pink);
+                border-bottom:0.5rem solid var(--pink);
             }
 
             header nav a:nth-of-type(4):hover {
-                border-top:0.5rem solid #93BDBB;
-                border-bottom:0.5rem solid #93BDBB;
+                color:var(--blue);
+                border-top:0.5rem solid var(--blue);
+                border-bottom:0.5rem solid var(--blue);
             }
 
             header nav a:nth-of-type(5):hover {
-                border-top:0.5rem solid #BFAF5A;
-                border-bottom:0.5rem solid #BFAF5A;
+                color:var(--olive);
+                border-top:0.5rem solid var(--olive);
+                border-bottom:0.5rem solid var(--olive);
             }
 
 section {
@@ -92,12 +107,12 @@ section {
         "hours hours";
 }
 
-.explore { grid-area: explore; background:#BFAF5A; }
-.exhibit { grid-area: exhibit; background:#F2B5A3; }
-.star { grid-area: star; background:#21607F; }
-.burst { grid-area: burst; background:#E79C75; }
-.event {grid-area: event; background:#93BDBB;}
-.hours { grid-area: hours; background:#F4D787; }
+.explore { grid-area: explore; background:var(--olive); }
+.exhibit { grid-area: exhibit; background:var(--pink); }
+.star { grid-area: star; background:var(--navy); color:var(--text-light);}
+.burst { grid-area: burst; background:var(--orange); }
+.event {grid-area: event; background:var(--blue);}
+.hours { grid-area: hours; background:var(--yellow); }
 
     .hero-cards .card {
         transition:all ease 0.5s;

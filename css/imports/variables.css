@@ -3,6 +3,20 @@
     --header:#60554B;
     --header-text:#EDEDED;
 
+    --background:#FBF4EA;
+    --yellow:#F8D775;
+    --olive:#C1AF4B;
+    --green:#647644;
+    --pink:#F6B49D;
+    --orange:#EE9967;
+    --red:#E9604B;
+    --grey:#E4E8E8;
+    --blue:#81C1B9;
+    --navy:#22607E;
+
+    --text-light:#EDEDED;
+    --text-dark:#292826;
+
     /* fonts */
     --font-mono:'Space Mono', monospace;
     --font-sans:'Quicksand', sans-serif;
