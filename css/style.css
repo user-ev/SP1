@@ -6,6 +6,7 @@
 * {
     box-sizing: border-box;
     margin:0;
+    padding:0;
 }
 
 body {
@@ -14,6 +15,7 @@ body {
 }
 
 a {
+    text-decoration: none;
     transition:all ease 0.5s;
 }
 
@@ -41,11 +43,109 @@ header {
     }
 
     header nav {
-        height:100%;
-        display:flex;
-        gap:1.5rem;
+        position:fixed;
+        top:5rem;
+        left:0px;
+        z-index:110;
+        width:100vw;
+        height:100vh;
+        overflow:hidden;
+        max-height:0;
+        background-color: var(--header);
+        transition:all ease 0.5s;
+        text-align: center;
     }
 
+        header nav ul {
+            list-style: none;
+            margin:2rem 0;
+            display:flex;
+            flex-direction: column;
+            gap:1.5rem;
+        }
+
+            header nav ul a {
+                width:100vw;
+                color:var(--header-text);
+                font-family: var(--font-mono);
+                
+            }
+
+            header nav li {
+                padding:0 2rem;
+                border-left:0 solid transparent;
+                border-right:0 solid transparent;
+                transition: all ease 0.5s;
+            }
+
+            header nav ul li:nth-of-type(1):hover {
+                color:var(--orange);
+                border-left:0.5rem solid var(--orange);
+                border-right:0.5rem solid var(--orange);
+            }
+
+            header nav ul li:nth-of-type(2):hover {
+                color:var(--pink);
+                border-left:0.5rem solid var(--pink);
+                border-right:0.5rem solid var(--pink);
+            }
+
+            header nav ul li:nth-of-type(3):hover {
+                color:var(--yellow);
+                border-left:0.5rem solid var(--yellow);
+                border-right:0.5rem solid var(--yellow);
+            }
+
+            header nav ul li:nth-of-type(4):hover {
+                color:var(--olive);
+                border-left:0.5rem solid var(--olive);
+                border-right:0.5rem solid var(--olive);
+            }
+
+            header nav ul li:nth-of-type(5):hover {
+                color:var(--blue);
+                border-left:0.5rem solid var(--blue);
+                border-right:0.5rem solid var(--blue);
+            }
+
+            header nav ul li:nth-of-type(6):hover {
+                color:var(--blue);
+                border-left:0.5rem solid var(--blue);
+                border-right:0.5rem solid var(--blue);
+            }
+
+        .nav-button-icon {
+            cursor: pointer;
+            display:flex;
+            align-items:baseline;
+            gap:1rem;
+            font-family: var(--font-mono);
+        }
+
+        .nav-icon::after {
+            content: '\ec42';
+            font-family: tabler-icons;
+            font-size:1.2rem;
+            width:1.2rem;
+            height:1.2rem;
+        }
+
+        .nav-button {
+            display:none;
+        }
+
+        .nav-button:checked ~ nav {
+            max-height: calc(100vh - 5rem);
+        }
+
+        .nav-button:checked ~ .nav-button-icon .nav-icon::after {
+            content: '\eb55';
+        }
+
+        body:has(.nav-button:checked) {
+        overflow: hidden;
+        }
+/*
         header nav a {
             height:100%;
             font-family: var(--font-mono);
@@ -58,35 +158,41 @@ header {
         }
 
             header nav a:nth-of-type(1):hover {
-                color:var(--yellow);
-                border-top:0.5rem solid var(--yellow);
-                border-bottom:0.5rem solid var(--yellow);
-            }
-
-            header nav a:nth-of-type(2):hover {
                 color:var(--orange);
                 border-top:0.5rem solid var(--orange);
                 border-bottom:0.5rem solid var(--orange);
             }
 
-            header nav a:nth-of-type(3):hover {
+            header nav a:nth-of-type(2):hover {
                 color:var(--pink);
                 border-top:0.5rem solid var(--pink);
                 border-bottom:0.5rem solid var(--pink);
             }
 
-            header nav a:nth-of-type(4):hover {
-                color:var(--blue);
-                border-top:0.5rem solid var(--blue);
-                border-bottom:0.5rem solid var(--blue);
+            header nav a:nth-of-type(3):hover {
+                color:var(--yellow);
+                border-top:0.5rem solid var(--yellow);
+                border-bottom:0.5rem solid var(--yellow);
             }
 
-            header nav a:nth-of-type(5):hover {
+            header nav a:nth-of-type(4):hover {
                 color:var(--olive);
                 border-top:0.5rem solid var(--olive);
                 border-bottom:0.5rem solid var(--olive);
             }
 
+            header nav a:nth-of-type(5):hover {
+                color:var(--blue);
+                border-top:0.5rem solid var(--blue);
+                border-bottom:0.5rem solid var(--blue);
+            }
+
+            header nav a:nth-of-type(6):hover {
+                color:var(--blue);
+                border-top:0.5rem solid var(--blue);
+                border-bottom:0.5rem solid var(--blue);
+            }
+*/
 section {
     width:100vw;
     max-width:1440px;
@@ -102,9 +208,8 @@ section {
     grid-template-areas:
         "explore explore"
         "exhibit exhibit"
-        "star burst"
-        "event event"
-        "hours hours";
+        "event star"
+        "burst hours";
 }
 
 .explore { grid-area: explore; background:var(--olive); }
