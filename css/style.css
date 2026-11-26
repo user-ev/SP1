@@ -46,12 +46,13 @@ header {
     width:100vw;
     height:5rem;
     padding:0px 2.5rem;
-    background-color: var(--background);
-    border-bottom:var(--border);
-    color:var(--text-dark);
+    background-color: var(--cborder);
+    border-bottom:2px solid var(--background);
+    color:var(--background);
     display:flex;
     align-items:center;
     justify-content:space-between;
+    border-radius:0 0 2rem 2rem;
 }
 
     header img {
@@ -63,7 +64,7 @@ header {
         width:auto;
         height:100%;
         padding:0 2rem 0 0;
-        border-right:var(--border);
+        border-right:2px solid var(--background);
         display:flex;
         align-items:center;
         justify-content: flex-start;
@@ -72,7 +73,7 @@ header {
         font-size:2rem;
         line-height:1.5rem;
         font-weight:700;
-        color:var(--text-dark);
+        color:var(--background);
     }
 
         .header-logo span {
@@ -117,12 +118,14 @@ header {
 
         header nav ul {
             height:calc(100vh - 5rem);
+            padding:15vw;
             list-style: none;
             display:flex;
-            flex-direction: column;
+            flex-wrap:wrap;
             align-content: center;
             justify-content: center;
             gap:2rem;
+            font-size:1.5rem;
         }
 
             header nav ul li a {
@@ -133,7 +136,9 @@ header {
                 border-radius:2rem;
                 padding:0.25rem 2rem;
                 background:var(--red);
-                display:inline-block;
+                display:flex;
+                align-items:center;
+                gap:0.5rem;
                 position:relative;
             }
 
@@ -149,21 +154,34 @@ header {
                     box-shadow:0px 0px 0px var(--cborder);
                 }
 
-                header nav ul li:nth-of-type(2) a::before {
-                    content:'';
-                    display:block;
-                    background-image:url('../vectors/star.svg');
-                    background-size:cover;
-                    width:1.5rem;
-                    height:1.5rem;
-                    position:absolute;
-                    top:-1rem;
-                    left:-1rem;
-                    transition:all ease 0.3s;
+                header nav ul li:nth-of-type(1) a::before {
+                    content:'\ef64';
+                    font-family:tabler-icons;
                 }
 
-                header nav ul li a:hover::before {
-                    transform:translate(-5px, -5px);
+                header nav ul li:nth-of-type(2) a::before {
+                    content:'\f07d';
+                    font-family:tabler-icons;
+                }
+
+                header nav ul li:nth-of-type(3) a::before {
+                    content:'\eb79';
+                    font-family:tabler-icons;
+                }
+
+                header nav ul li:nth-of-type(4) a::before {
+                    content:'\fd30';
+                    font-family:tabler-icons;
+                }
+
+                header nav ul li:nth-of-type(5) a::before {
+                    content:'\eb3d';
+                    font-family:tabler-icons;
+                }
+
+                header nav ul li:nth-of-type(6) a::before {
+                    content:'\eb3a';
+                    font-family:tabler-icons;
                 }
 
         .nav-button-icon {
@@ -172,7 +190,7 @@ header {
             align-items:center;
             gap:1rem;
             font-family: var(--font-mono);
-            border:var(--border);
+            border:2px solid var(--background);
             font-weight:700;
             border-radius:2rem;
             padding:0.25rem 1rem;
@@ -182,7 +200,7 @@ header {
 
             .nav-button-icon:hover {
                 box-shadow:inset 10rem 0rem 0rem var(--pink);
-
+                color:var(--text-dark);
             }
 
         .nav-icon {
@@ -385,13 +403,10 @@ section {
     .home-info-text b:nth-of-type(4) {text-decoration-color: var(--orange);}
 
 footer {
-    background-color: var(--cborder);
-    color:var(--header-text);
+    background-color: var(--background);
     width:100vw;
     min-height:14rem;
-    mask: 
-        radial-gradient(1rem at 25% 0,#0000 98%,#000) 50% 1rem/4rem 100% repeat-x,
-        radial-gradient(1rem at 75% 50%,#000 99%,#0000 101%) top/4rem 2rem repeat-x;
+    border-top:var(--border);
 }
 
 @media only screen and (min-width: 600px) {
@@ -406,6 +421,9 @@ footer {
 } 
 
 @media only screen and (min-width: 768px) {
+
+    header nav ul {font-size:1.75rem;}
+
     .hero-cards {
         grid-template-columns: repeat(4, 1fr);
         grid-template-areas:
