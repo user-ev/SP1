@@ -12,6 +12,10 @@
 body {
     font-family:var(--font-sans);
     background-color: var(--background);
+    background-image: linear-gradient(var(--background-grid) 1px, transparent 1px), linear-gradient(90deg, var(--background-grid) 1px, transparent 1px);
+    background-size: 3.5em 3.5em;
+    background-position:center center;
+    background-attachment: fixed;
 }
 
 a {
@@ -30,8 +34,9 @@ header {
     width:100vw;
     height:5rem;
     padding:0px 2.5rem;
-    background-color: var(--header);
-    color:var(--header-text);
+    background-color: var(--background);
+    border-bottom:var(--border);
+    color:var(--text-dark);
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -41,6 +46,44 @@ header {
         width:173px;
         height:46px;
     }
+
+    .header-logo {
+        width:auto;
+        height:100%;
+        padding:0 2rem 0 0;
+        border-right:var(--border);
+        display:flex;
+        align-items:center;
+        justify-content: flex-start;
+        gap:1rem;
+        font-family: var(--font-mono);
+        font-size:2rem;
+        line-height:1.5rem;
+        font-weight:700;
+        color:var(--text-dark);
+    }
+
+        .header-logo span {
+            max-width:8.5rem;
+            height:auto;
+            text-decoration:underline 25% wavy transparent;
+            text-underline-offset: -50%;
+            text-decoration-skip-ink: none;
+        }
+
+        header:hover .header-logo span {
+            text-decoration:underline 25% wavy var(--yellow);
+            
+        }
+
+        .header-logo .ti {
+            border:2px solid transparent;
+            border-radius:2rem;
+        }
+
+        header:hover .header-logo .ti {
+            border:2px solid var(--purple);
+        }
 
     header nav {
         position:fixed;
@@ -117,17 +160,31 @@ header {
         .nav-button-icon {
             cursor: pointer;
             display:flex;
-            align-items:baseline;
+            align-items:center;
             gap:1rem;
             font-family: var(--font-mono);
+            border:var(--border);
+            font-weight:700;
+            border-radius:2rem;
+            padding:0.25rem 1rem;
+            transition:all ease 0.5s;
+            box-shadow:inset 0rem 0rem 0rem var(--pink);
+        }
+
+            .nav-button-icon:hover {
+                box-shadow:inset 10rem 0rem 0rem var(--pink);
+
+            }
+
+        .nav-icon {
+            width:1.2rem;
+            height:1.2rem;
         }
 
         .nav-icon::after {
             content: '\ec42';
             font-family: tabler-icons;
             font-size:1.2rem;
-            width:1.2rem;
-            height:1.2rem;
         }
 
         .nav-button {
@@ -212,20 +269,21 @@ section {
         "burst hours";
 }
 
-.explore { grid-area: explore; background:var(--olive); }
-.exhibit { grid-area: exhibit; background:var(--pink); }
-.star { grid-area: star; background:var(--navy); color:var(--text-light);}
+.explore { grid-area: explore; background:var(--green); }
+.exhibit { grid-area: exhibit; background:var(--yellow); }
+.star { grid-area: star; background:var(--red); }
 .burst { grid-area: burst; background:var(--orange); }
-.event {grid-area: event; background:var(--blue);}
-.hours { grid-area: hours; background:var(--yellow); }
+.event {grid-area: event; background:var(--pink);}
+.hours { grid-area: hours; background:var(--purple); }
 
     .hero-cards .card {
-        transition:all ease 0.5s;
         display: flex;
         flex-direction: column;
         min-height: 14rem;
         padding: 1.5rem;
-        border-radius: 0.5rem;
+        border-radius: 1rem;
+        border:var(--border);
+        box-shadow:var(--box-shadow);
     }
 
         .star, .burst {
@@ -244,7 +302,8 @@ section {
         }
 
         .hero-cards .card:hover {
-            transform:scale(1.02,1.02);
+            box-shadow:0px 0px 0px var(--cborder);
+            transform:translate(5px, 5px);
         }
 
 .home-info {
@@ -254,20 +313,55 @@ section {
     grid-template-areas: 
         "img"
         "title"
-        "p1"
-        "p2";
+        "text";
 }
 
-.home-info img {grid-area: img; width:100%; height:auto; border-radius:0.5rem;}
-.home-info h3 {grid-area: title; font-size:2rem;}
-.home-info p:first-of-type {grid-area: p1;}
-.home-info p:last-of-type {grid-area: p2;}
+.home-info img {
+    grid-area: img;
+    width:100%;
+    height:auto;
+    border-radius:1rem;
+    border:var(--border);
+    box-shadow: var(--box-shadow);
+}
+
+.home-info h3 {
+    grid-area: title;
+    font-size:2rem;
+    padding:1rem;
+    border:var(--border);
+    border-radius:1rem;
+    box-shadow:var(--box-shadow);
+    background-color: var(--background);
+}
+.home-info-text {
+    grid-area: text;
+    column-count:1;
+}
+
+.home-info-text p {
+    margin:0 0 0.5rem 0;
+}
+
+.home-info-text b {
+    font-weight:400;
+    text-decoration: underline 0.2rem wavy var(--pink);
+    text-underline-offset: -0.3rem;
+    text-decoration-skip-ink: none;
+}
+
+    .home-info-text b:nth-of-type(2) {text-decoration-color: var(--yellow);}
+    .home-info-text b:nth-of-type(3) {text-decoration-color: var(--green);}
+    .home-info-text b:nth-of-type(4) {text-decoration-color: var(--orange);}
 
 footer {
-    background-color: var(--header);
+    background-color: var(--cborder);
     color:var(--header-text);
     width:100vw;
     min-height:14rem;
+    mask: 
+        radial-gradient(1rem at 25% 0,#0000 98%,#000) 50% 1rem/4rem 100% repeat-x,
+        radial-gradient(1rem at 75% 50%,#000 99%,#0000 101%) top/4rem 2rem repeat-x;
 }
 
 @media only screen and (min-width: 600px) {
@@ -284,8 +378,10 @@ footer {
         grid-template-areas: 
             "img img"
             "title title"
-            "p1 p2";
+            "text text";
     }
+
+    .home-info-text {column-count:2;}
 } 
 
 @media only screen and (min-width: 768px) {
@@ -300,7 +396,7 @@ footer {
         grid-template-columns: 1fr 1fr 1fr;
         grid-template-areas: 
             "img title title"
-            "img p1 p2";
+            "img text text";
     }
 
 /*    .home-info img {width:auto; height:100%;} */
