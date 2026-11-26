@@ -297,6 +297,18 @@ section {
             font-size:4rem;
         }
 
+    .card-img-round {
+        margin:0.5rem 0;
+        width:4rem;
+        height:4rem;
+        border-radius:2rem;
+        background-color:var(--background);
+        border:var(--border);
+        background-image:url('../images/prof.jpg');
+        background-size:cover;
+        background-position:20% 50%;
+    }
+
     .card p:last-child {
         margin-top: auto;
         margin-bottom: 0;
