@@ -421,15 +421,19 @@ section {
 }
 
 .home-info-text b {
-    font-weight:400;
+    font-weight:700;
+    /*
     text-decoration: underline 0.2rem wavy var(--pink);
     text-underline-offset: -0.3rem;
-    text-decoration-skip-ink: none;
+    text-decoration-skip-ink: none;*/
+    background-color: var(--orange);
+    padding:0 0.2rem;
+    border-radius:0.5rem;
 }
 
-    .home-info-text b:nth-of-type(2) {text-decoration-color: var(--yellow);}
-    .home-info-text b:nth-of-type(3) {text-decoration-color: var(--green);}
-    .home-info-text b:nth-of-type(4) {text-decoration-color: var(--orange);}
+    .home-info-text p:nth-of-type(2) b {background-color:var(--yellow);}
+    .home-info-text p:nth-of-type(3) b {background-color:var(--green);}
+    .home-info-text p:nth-of-type(4) b {background-color:var(--purple);}
 
 /* news */
 .cal {
