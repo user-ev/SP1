@@ -34,6 +34,8 @@ h2 {
     font-size:2rem;
 }
 
+    h2:not(.card) {margin:0.5rem 0;}
+
 h3 {
     font-size:1.5rem;
     font-family: var(--font-mono);
@@ -88,8 +90,7 @@ header {
         }
 
         header:hover .header-logo span {
-            text-decoration:underline 25% wavy var(--yellow);
-            
+            text-decoration:underline 25% wavy var(--green);
         }
 
         .header-logo .ti {
@@ -283,7 +284,7 @@ section {
 .event {grid-area: event; background:var(--pink);}
 .hours { grid-area: hours; background:var(--purple); }
 
-    .hero-cards .card {
+    .card {
         position:relative;
         display: flex;
         flex-direction: column;
@@ -294,6 +295,7 @@ section {
         border:var(--border);
         box-shadow:var(--box-shadow);
         transition:all ease 0.3s;
+        background-color:var(--background-grid);
     }
 
         .star, .burst {
@@ -391,6 +393,7 @@ section {
         "home-info-img"
         "home-info-title"
         "home-info-text";*/
+    background-color: var(--background);
 }
 
 .home-info-img {
@@ -483,6 +486,49 @@ footer {
     border-radius:2rem 2rem 0 0;
 }
 
+/* plan your visit */
+.b2, .b3 {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap:1rem;
+}
+
+.visit-days {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:1rem;
+}
+
+    .day {
+        border:var(--border);
+        box-shadow: var(--box-shadow);
+        border-radius:2rem;
+        padding:0.25rem 1rem;
+        text-align:center;
+        background:var(--background);
+        display:flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+        .day:nth-of-type(2) {background:var(--red);}
+        .day:nth-of-type(3) {background:var(--orange);}
+        .day:nth-of-type(4) {background:var(--yellow);}
+        .day:nth-of-type(5) {background:var(--purple);}
+        .day:nth-of-type(6) {background:var(--pink);}
+        .day:nth-of-type(7) {background:var(--green);}
+
+.b3 .card h2 {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content: space-between;
+}
+
+.b3 .visit-accessibility h2::after {content:'\ea8f';font-family: tabler-icons; color:var(--green);}
+.b3 .visit-food h2::after {content:'\fd2b';font-family: tabler-icons; color:var(--pink);}
+.b3 .visit-shop h2::after {content:'\f5f8';font-family: tabler-icons; color:var(--purple);}
+
+/* -- tablets -- */
 @media only screen and (min-width: 600px) {
     .hero-cards {
         grid-template-columns: repeat(3, 1fr);
@@ -492,8 +538,21 @@ footer {
         "star    hours   burst";
     }
     .home-info-text {column-count:2;}
+
+    .b2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .b3 {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .visit-days {
+        grid-template-columns: repeat(3, 1fr);
+    }
 } 
 
+/* -- desktop -- */
 @media only screen and (min-width: 768px) {
 
     header nav ul {font-size:1.75rem;}
@@ -513,4 +572,16 @@ footer {
     }
 
 /*    .home-info img {width:auto; height:100%;} */
+
+    .b2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .b3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .visit-days {
+        grid-template-columns: repeat(7, 1fr);
+    }
 }
