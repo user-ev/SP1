@@ -3,6 +3,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet');
 @import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.49/dist/tabler-icons.min.css');
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Barcode+128&display=swap');
 
 * {
     box-sizing: border-box;
@@ -26,6 +27,10 @@ a {
     color:var(--text-dark);
 }
 
+    p a {
+        text-decoration: 2px underline wavy var(--purple);
+    }
+
 h1 {
     font-size:2.5rem;
 }
@@ -39,6 +44,11 @@ h2 {
 h3 {
     font-size:1.5rem;
     font-family: var(--font-mono);
+}
+
+h1.center,
+h2.center {
+    text-align:center;
 }
 
 .fmono {font-family: var(--font-mono);}
@@ -492,11 +502,82 @@ footer {
     gap:1rem;
 }
 
+.visit-info {
+    min-height:20rem;
+    border:var(--border);
+    background: #fff;
+    border-radius:1rem;
+    padding:2rem;
+    overflow:hidden;
+}
+
+.visit-info-img {
+
+    margin:2rem -2rem -2rem -2rem;
+        width:calc(100% + 4rem);
+        height:100%;
+        min-height:5rem;
+        background-color:var(--background);
+        border-top:var(--border);
+        border-bottom:var(--border);
+        background-image:url('../images/location.jpg');
+        background-size:cover;
+        background-position:20% 50%;
+}
+
+.visit-info-container {
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:1rem;
+}
+
+.ticket {
+    position:relative;
+    margin-top:1rem;
+    width:100%;
+    height:auto;
+    padding:2rem;
+    background-color: var(--yellow);
+    font-family: var(--font-mono);
+    display:flex;
+    flex-direction:column;
+    
+  mask:
+    radial-gradient(circle 1rem at top left,     #0000 98%, #000) top left,
+    radial-gradient(circle 1rem at top right,    #0000 98%, #000) top right,
+    radial-gradient(circle 1rem at bottom left,  #0000 98%, #000) bottom left,
+    radial-gradient(circle 1rem at bottom right, #0000 98%, #000) bottom right;
+  mask-size: 51% 51%;
+  mask-repeat: no-repeat;
+}
+
+    .ticket b {
+        font-weight:700;
+        font-size:1.5rem;
+    }
+
+.ticket-barcode {
+    position:absolute;
+    top:0;
+    right:-4rem;
+    width:7rem;
+    padding:0.75rem 0 0 0;
+    font-size:2rem;
+    line-height:1rem;
+    transform:rotate(-90deg) translateX(-100%);
+    transform-origin: top left;
+    font-family: 'Libre Barcode 128', system-ui;
+    text-align:center;
+}
+
+
+
 .visit-days {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap:1rem;
 }
+
 
     .day {
         border:var(--border);
@@ -518,7 +599,8 @@ footer {
         .day:nth-of-type(7) {background:var(--green);}
 
 .b3 .card {
-        background-color:var(--background-grid);
+        background-color:#fff;
+        box-shadow:none;
     }
 
 .b3 .card h2 {
@@ -576,7 +658,7 @@ footer {
 
 /*    .home-info img {width:auto; height:100%;} */
 
-    .b2 {
+    .b2, .visit-info-container {
         grid-template-columns: repeat(2, 1fr);
     }
 
