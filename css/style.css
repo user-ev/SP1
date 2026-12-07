@@ -295,7 +295,6 @@ section {
         border:var(--border);
         box-shadow:var(--box-shadow);
         transition:all ease 0.3s;
-        background-color:var(--background-grid);
     }
 
         .star, .burst {
@@ -517,6 +516,10 @@ footer {
         .day:nth-of-type(5) {background:var(--purple);}
         .day:nth-of-type(6) {background:var(--pink);}
         .day:nth-of-type(7) {background:var(--green);}
+
+.b3 .card {
+        background-color:var(--background-grid);
+    }
 
 .b3 .card h2 {
     display:flex;
