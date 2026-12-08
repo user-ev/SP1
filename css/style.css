@@ -450,25 +450,25 @@ section {
 /* -- exhibition spaces -- */
 .tabs {
     position: relative;
-    z-index:1;
+    z-index:10;
     padding:0 2rem;
     display:flex;
+    align-items:flex-end;
     justify-content:center;
     gap:1rem;
 }
 .radio {display:none;}
 .tab {
+    height:auto;
     cursor:pointer;
     font-weight:700;
     font-family: var(--font-mono);
-    padding:0.5rem 1rem 0.75rem 1rem;
+    padding:0.5rem 1rem 0.5rem 1rem;
     border:var(--border);
-    border-bottom:none;
     border-radius:1rem 1rem 0 0;
     display:flex;
     align-items:center;
     gap:0.5rem;
-    box-shadow:var(--box-shadow);
 }
 
 .tab:nth-of-type(1) {background:var(--yellow);}
@@ -479,7 +479,8 @@ section {
 
 .tabs-content {
     position:relative;
-    z-index:10;
+    z-index:1;
+    margin-top:-2px;
 }
 
     .tabs-content article {
@@ -513,8 +514,8 @@ section {
 #biology:checked ~ .tabs #tab-biology,
 #robotics:checked ~ .tabs #tab-robotics,
 #ecology:checked ~ .tabs #tab-ecology {
-  box-shadow:0 0 0 var(--cborder);
-  transform:translate(5px, 5px);
+  padding:1rem 1rem 1rem 1rem;
+  border-bottom:none;
 }
 
 /*
