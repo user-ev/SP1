@@ -452,12 +452,15 @@ section {
 /* -- exhibition spaces -- */
 .tabs {
     position: relative;
+    margin-bottom:2rem;
     z-index:10;
     padding:0 2rem;
     display:flex;
     align-items:flex-end;
     justify-content:center;
     gap:1rem;
+
+    flex-wrap:wrap;
 }
 .radio {display:none;}
 .tab {
@@ -467,7 +470,8 @@ section {
     font-family: var(--font-mono);
     padding:0.5rem 1rem 0.5rem 1rem;
     border:var(--border);
-    border-radius:1rem 1rem 0 0;
+    box-shadow:var(--box-shadow);
+    border-radius:2rem;
     display:flex;
     align-items:center;
     gap:0.5rem;
@@ -515,8 +519,8 @@ section {
 #biology:checked ~ .tabs #tab-biology,
 #robotics:checked ~ .tabs #tab-robotics,
 #ecology:checked ~ .tabs #tab-ecology {
-  padding:1rem 1rem 1rem 1rem;
-  border-bottom:none;
+  box-shadow:0 0 0 var(--cborder);
+  transform:translate(5px, 5px);
 }
 
 .exhibit {
@@ -526,6 +530,27 @@ section {
     grid-template-columns: 3fr 2fr;
     gap:1rem;
 }
+
+    .exhibit-content {
+        display:grid;
+        grid-template-columns:1fr;
+        gap:1rem;
+        grid-template-areas:
+        "exhibit-title"
+        "exhibit-text"
+        "exhibit-img";
+    }
+
+    .exhibit-title {grid-area:exhibit-title;}
+    .exhibit-text {grid-area:exhibit-text;}
+
+    .exhibit-content img {
+        grid-area:exhibit-img;
+        max-width:100%;
+        margin:auto;
+        border-radius:1rem;
+        border:var(--border);
+    }
 
     .exhibit-text p {
         margin:0.5rem 0;
@@ -750,11 +775,13 @@ footer {
     .visit-days {
         grid-template-columns: repeat(3, 1fr);
     }
-/*
-    .exhibit {grid-template-columns: 3fr 2fr;}
-    .exhibit:nth-of-type(odd) .exhibit-text {
-        order:0;
-    }*/
+
+    .exhibit-content {
+        grid-template-columns:1fr 2fr;
+        grid-template-areas:
+        "exhibit-title exhibit-text"
+        "exhibit-img exhibit-img";
+    }
 } 
 
 /* -- desktop -- */
@@ -788,5 +815,39 @@ footer {
 
     .visit-days {
         grid-template-columns: repeat(7, 1fr);
+    }
+}
+
+/* -- desktop -- */
+@media only screen and (min-width: 1002px) {
+    .tabs {margin-bottom:0;}
+    .tab {
+        height:auto;
+        cursor:pointer;
+        font-weight:700;
+        font-family: var(--font-mono);
+        padding:0.5rem 1rem 0.5rem 1rem;
+        border:var(--border);
+        border-radius:1rem 1rem 0 0;
+        display:flex;
+        align-items:center;
+        gap:0.5rem;
+        box-shadow:none;
+    }
+
+    #cosmology:checked ~ .tabs #tab-cosmology,
+    #evolution:checked ~ .tabs #tab-evolution,
+    #biology:checked ~ .tabs #tab-biology,
+    #robotics:checked ~ .tabs #tab-robotics,
+    #ecology:checked ~ .tabs #tab-ecology {
+        padding:1rem 1rem 1rem 1rem;
+        border-bottom:none;
+        transform:translate(0,0);
+    }
+
+    .exhibit-content {
+        grid-template-columns:1fr 2fr 1fr;
+        grid-template-areas:
+        "exhibit-title exhibit-text exhibit-img";
     }
 }
