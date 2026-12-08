@@ -288,7 +288,7 @@ section {
 }
 
 .explore { grid-area: explore; background:var(--green); }
-.exhibit { grid-area: exhibit; background:var(--yellow); }
+.card-exhibit { grid-area: exhibit; background:var(--yellow); }
 .star { grid-area: star; background:var(--red); }
 .burst { grid-area: burst; background:var(--orange); }
 .event {grid-area: event; background:var(--pink);}
@@ -446,6 +446,136 @@ section {
     .home-info-text p:nth-of-type(2) b {background-color:var(--yellow);}
     .home-info-text p:nth-of-type(3) b {background-color:var(--green);}
     .home-info-text p:nth-of-type(4) b {background-color:var(--purple);}
+
+/* -- exhibition spaces -- */
+.tabs {
+    position: relative;
+    z-index:1;
+    padding:0 2rem;
+    display:flex;
+    justify-content:center;
+    gap:1rem;
+}
+.radio {display:none;}
+.tab {
+    cursor:pointer;
+    font-weight:700;
+    font-family: var(--font-mono);
+    padding:0.5rem 1rem 0.75rem 1rem;
+    border:var(--border);
+    border-bottom:none;
+    border-radius:1rem 1rem 0 0;
+    display:flex;
+    align-items:center;
+    gap:0.5rem;
+    box-shadow:var(--box-shadow);
+}
+
+.tab:nth-of-type(1) {background:var(--yellow);}
+.tab:nth-of-type(2) {background:var(--pink);}
+.tab:nth-of-type(3) {background:var(--purple);}
+.tab:nth-of-type(4) {background:var(--orange);}
+.tab:nth-of-type(5) {background:var(--green);}
+
+.tabs-content {
+    position:relative;
+    z-index:10;
+}
+
+    .tabs-content article {
+        width:100%;
+        min-height:40rem;
+        background-color: #fff;
+        border-radius:1rem;
+        border:var(--border);
+        box-shadow:var(--box-shadow);
+        padding:2rem;
+    }
+
+    #content-cosmology {background:var(--yellow);}
+    #content-evolution {background:var(--pink);}
+    #content-biology {background:var(--purple);}
+    #content-robotics {background:var(--orange);}
+    #content-ecology {background:var(--green);}
+
+.tabs-content article {display:none;}
+
+#cosmology:checked ~ .tabs-content #content-cosmology,
+#evolution:checked ~ .tabs-content #content-evolution,
+#biology:checked ~ .tabs-content #content-biology,
+#robotics:checked ~ .tabs-content #content-robotics,
+#ecology:checked ~ .tabs-content #content-ecology {
+  display:block;
+}
+
+#cosmology:checked ~ .tabs #tab-cosmology,
+#evolution:checked ~ .tabs #tab-evolution,
+#biology:checked ~ .tabs #tab-biology,
+#robotics:checked ~ .tabs #tab-robotics,
+#ecology:checked ~ .tabs #tab-ecology {
+  box-shadow:0 0 0 var(--cborder);
+  transform:translate(5px, 5px);
+}
+
+/*
+.tabs ul {
+    display: flex;
+    align-items:center;
+    justify-content:center;
+}
+
+    .tabs ul li {
+        padding:0.5rem 1rem;
+        background-color:var(--yellow);
+        border:var(--border);
+    }
+
+    .tabs-content {
+        position:absolute;
+        width:100%;
+        height:calc(100vh - 5rem);
+        background-color: #fff;
+        visibility: hidden;
+        scroll-padding-top:10rem;
+    }
+    #tab2 {visibility: hidden;}
+    #tab2:target {visibility: visible;}
+
+.exhibit {
+    display:flex;
+    align-content:center;
+    gap:1rem;
+}
+
+    .exhibit:nth-of-type(odd) .exhibit-text {
+        order:-1;
+    }*/
+.exhibit-text {
+    width:60vw;
+    padding:2rem;
+    border:var(--border);
+    border-radius:1rem;
+    background-color: #fff;
+}
+
+.exhibit-text p {
+    margin:0.5rem 0;
+}
+
+.exhibit-img {
+    width:40vw;
+    min-height:12rem;
+    border:var(--border);
+    border-radius:1rem;
+    padding:2rem;
+    background-color: var(--yellow);
+}
+
+    .exhibit-img img {
+        max-width:100%;
+        height:auto;
+        border-radius: 1rem;
+    }
 
 /* news */
 .cal {
@@ -635,6 +765,11 @@ footer {
     .visit-days {
         grid-template-columns: repeat(3, 1fr);
     }
+/*
+    .exhibit {grid-template-columns: 3fr 2fr;}
+    .exhibit:nth-of-type(odd) .exhibit-text {
+        order:0;
+    }*/
 } 
 
 /* -- desktop -- */
