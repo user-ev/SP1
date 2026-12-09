@@ -386,7 +386,8 @@ section {
         }
 
         .hero-cards .card:hover,
-        .exhibit-text-highlight:hover {
+        .exhibit-text-highlight:hover,
+        .support .card:hover {
             box-shadow:0px 0px 0px var(--cborder);
             transform:translate(5px, 5px);
         }
@@ -753,6 +754,56 @@ footer {
 .b3 .visit-food h2::after {content:'\fd2b';font-family: tabler-icons; color:var(--pink);}
 .b3 .visit-shop h2::after {content:'\f5f8';font-family: tabler-icons; color:var(--purple);}
 
+/* -- support -- */
+.support {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:1rem;
+    grid-template-areas:
+    "card-img card-img"
+    "card-support card-support"
+    "card-icon card-img-2"
+    "card-volunteer card-volunteer"
+    "card-img-3 card-img-3"
+    "card-internship card-internship";
+}
+
+.card-support {grid-area:card-support; background-color: var(--purple);}
+.card-volunteer {grid-area:card-volunteer;background-color: var(--green);}
+.card-internship {grid-area:card-internship;background-color: var(--pink);}
+.card-img {grid-area:card-img;background-color: var(--yellow); background-image:url('https://images.unsplash.com/photo-1636403034061-f6f09b51bc36?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'); background-size:cover;}
+.card-icon {grid-area:card-icon;background-color: var(--orange);}
+.card-img-2 {grid-area:card-img-2;background-color: var(--red); background-image:url('https://images.unsplash.com/photo-1650668013068-b6f089548e26?q=80&w=1674&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'); background-size:cover;}
+.card-img-3 {grid-area:card-img-3;background-color: var(--yellow); background-image:url('../images/location.jpg'); background-size:cover;}
+
+
+    .support .block {
+        
+        padding:1.5rem;
+        overflow:hidden;
+        background-color: #fff;
+        border:var(--border);
+        border-radius:1rem;
+        
+        display:flex;
+        flex-direction: column;
+        gap:1.5rem;
+    }
+
+.support .card img {
+    grid-area: support-img;
+    max-width:100%;
+}
+
+.support .block h2 {grid-area:support-title;}
+.support-text {
+    margin-top:auto;
+    margin-bottom:0;
+    display:flex;
+    flex-direction: column;
+    gap:1rem;
+}
+
 /* -- tablets -- */
 @media only screen and (min-width: 600px) {
     .hero-cards {
@@ -815,6 +866,14 @@ footer {
 
     .visit-days {
         grid-template-columns: repeat(7, 1fr);
+    }
+
+    .support {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-areas:
+        "card-support card-support card-img card-img"
+        "card-icon card-volunteer card-volunteer card-img-2"
+        "card-img-3 card-img-3 card-internship card-internship";
     }
 }
 
