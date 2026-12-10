@@ -61,7 +61,7 @@ header {
     width:100vw;
     height:5rem;
     padding:0px 2.5rem;
-    background-color: var(--cborder);
+    background-color: var(--black);
     border-bottom:2px solid var(--background);
     color:var(--background);
     display:flex;
@@ -405,15 +405,16 @@ section {
         margin-bottom: 0;
         }
 
-        .hero-cards .card:hover,
-        .exhibit-text-highlight:hover,
-        .support .card:hover {
+        /*.hero-cards .card:hover,
+        .exhibit-text-highlight:hover,*/
+        .card-int:hover {
             box-shadow:0px 0px 0px var(--cborder);
             transform:translate(5px, 5px);
         }
 
-        .hero-cards .card:hover::before,
-        .exhibit-text-highlight:hover::after {
+        /*.hero-cards .card:hover::before,
+        .exhibit-text-highlight:hover::after,*/
+        .card-int:hover::before {
             box-shadow:0px 0px 0px var(--cborder);
         }
 /* -- text styling -- */
@@ -427,6 +428,12 @@ section {
 .card-text {
     margin-top:auto;
     margin-bottom:0;
+}
+
+.card h2 {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content: space-between;
 }
 /*
 .text p:nth-of-type(1) b:nth-of-type(1) {color:var(--yellow);text-shadow:var(--text-shadow) var(--yellow);}
@@ -555,11 +562,6 @@ section {
     background-position:center center;
 }
 
-.home-explore .card {
-    box-shadow:none;
-    background-color:var(--text-dark);
-    color:var(--text-light);
-}
 .home-explore-kids h3 {color:var(--purple);}
 .home-explore-teachers h3 {color:var(--green);}
 .home-explore-researchers h3 {color:var(--red);}
@@ -748,7 +750,7 @@ section {
 footer {
     width:100vw;
     min-height:14rem;
-    background-color: var(--cborder);
+    background-color: var(--black);
     border-top:2px solid var(--background);
     color:var(--background);
     display:flex;
@@ -915,6 +917,10 @@ footer {
 }
 
 .support .block h2 {grid-area:support-title;}
+
+.card-support h2::after {content:'\f0f3';font-family: tabler-icons; color:var(--green);}
+.card-volunteer h2::after {content:'\fd3a';font-family: tabler-icons; color:var(--pink);}
+.card-internship h2::after {content:'\ea46';font-family: tabler-icons; color:var(--purple);}
 
 /* -- tablets -- */
 @media only screen and (min-width: 600px) {
