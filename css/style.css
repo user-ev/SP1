@@ -450,6 +450,65 @@ section {
     .home-info-text p:nth-of-type(3) b {background-color:var(--green);}
     .home-info-text p:nth-of-type(4) b {background-color:var(--purple);}
 
+.home-explore h3 {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content: space-between;
+}
+
+.home-explore {
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:1rem;
+    grid-template-areas: 
+    "explore-kids"
+    "explore-img"
+    "explore-teachers"
+    "explore-img-2"
+    "explore-researchers";
+}
+
+.home-explore-kids {grid-area:explore-kids;}
+.home-explore-img {grid-area:explore-img; background:var(--yellow);min-height:12rem;border-radius:1rem;border:var(--border);}
+.home-explore-teachers {grid-area:explore-teachers;}
+.home-explore-researchers {grid-area:explore-researchers;}
+.home-explore-img-2 {grid-area:explore-img-2; background:var(--purple); min-height:12rem;border-radius:1rem;border:var(--border);}
+
+.home-explore-img {
+    background-image:url('../images/explore-1.jpg');
+    background-size:cover;
+    background-position:center center;
+}
+
+.home-explore-img-2 {
+    background-image:url('../images/explore-2.jpg');
+    background-size:cover;
+    background-position:center center;
+}
+
+.home-explore .card {
+    box-shadow:none;
+    background-color:var(--text-dark);
+    color:var(--text-light);
+}
+.home-explore-kids h3 {color:var(--purple);}
+.home-explore-teachers h3 {color:var(--green);}
+.home-explore-researchers h3 {color:var(--red);}
+
+.home-explore-kids h3::after {content:'\ed2d';font-family: tabler-icons; color:var(--purple);}
+.home-explore-teachers h3::after {content:'\ecf7';font-family: tabler-icons; color:var(--green);}
+.home-explore-researchers h3::after {content:'\ef84';font-family: tabler-icons; color:var(--red);}
+
+.card-text p:nth-of-type(1) b:nth-of-type(1) {color:var(--yellow);text-shadow:var(--text-shadow) var(--yellow);}
+.card-text p:nth-of-type(1) b:nth-of-type(2) {color:var(--purple);text-shadow:var(--text-shadow) var(--purple);}
+.card-text p:nth-of-type(2) b:nth-of-type(1) {color:var(--green);text-shadow:var(--text-shadow) var(--green);}
+.card-text p:nth-of-type(2) b:nth-of-type(2) {color:var(--pink);text-shadow:var(--text-shadow) var(--pink);}
+.card-text p:nth-of-type(3) b:nth-of-type(1) {color:var(--orange);text-shadow:var(--text-shadow) var(--orange);}
+.card-text p:nth-of-type(3) b:nth-of-type(2) {color:var(--yellow);text-shadow:var(--text-shadow) var(--yellow);}
+.card-text p:nth-of-type(4) b:nth-of-type(1) {color:var(--red);text-shadow:var(--text-shadow) var(--red);}
+.card-text p:nth-of-type(4) b:nth-of-type(2) {color:var(--purple);text-shadow:var(--text-shadow) var(--purple);}
+
+
 /* -- exhibition spaces -- */
 .tabs {
     position: relative;
@@ -796,7 +855,7 @@ footer {
 }
 
 .support .block h2 {grid-area:support-title;}
-.support-text {
+.support-text, .card-text {
     margin-top:auto;
     margin-bottom:0;
     display:flex;
@@ -848,7 +907,7 @@ footer {
     }
 
     .home-info {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr 3fr;
         /*grid-template-areas: 
             "home-info-img home-info-title"
             "home-info-img home-info-text";*/
@@ -875,6 +934,17 @@ footer {
         "card-icon card-volunteer card-volunteer card-img-2"
         "card-img-3 card-img-3 card-internship card-internship";
     }
+
+    .home-explore {
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-areas: 
+        "explore-kids explore-img explore-img"
+        "explore-kids explore-teachers explore-researchers"
+        "explore-kids explore-teachers explore-img-2";
+        grid-template-rows: min-content;
+    }
+
+    .home-explore-img, .home-explore-img-2 {min-height:6rem;}
 }
 
 /* -- desktop -- */
