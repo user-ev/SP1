@@ -811,28 +811,8 @@ footer {
 }
 
 .support {grid-area:support;}
-
-    .support h2::after {
-        content:'\f0f3';
-        font-family:tabler-icons;
-        color:var(--green);
-    }
-
 .volunteer {grid-area:volunteer;}
-
-    .volunteer h2::after {
-        content:'\fd3a';
-        font-family:tabler-icons;
-        color:var(--pink);
-    }
-
 .internship {grid-area:internship;}
-
-    .internship h2::after {
-        content:'\ea46';
-        font-family:tabler-icons;
-        color:var(--purple);
-    }
 
 .support-img {
     grid-area:support-img;
