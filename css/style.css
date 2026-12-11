@@ -54,6 +54,13 @@ h2.center {
 .fmono {font-family: var(--font-mono);}
 .flarger {font-size:1.2rem;}
 
+.red {color:var(--red);}
+.yellow {color:var(--yellow);}
+.orange {color:var(--orange);}
+.green {color:var(--green);}
+.pink {color:var(--pink);}
+.purple {color:var(--purple);}
+
 header {
     position:sticky;
     z-index:100;
@@ -238,12 +245,14 @@ section {
 }
 
     /* -- card: interactive -- */
-    .card-int {
+    .card-int,
+    .day {
         box-shadow:var(--box-shadow);
         transition:all ease 0.3s;
     }
 
-        .card-int:hover {
+        .card-int:hover,
+        .day:hover {
             box-shadow:0px 0px 0px var(--cborder);
             transform:translate(5px, 5px);
         }
@@ -695,12 +704,10 @@ footer {
 
 /* -- VISIT.HTML -- */
 /* plan your visit */
-.b2, .b3 {
-    display: grid;
+.b2, .grid-3 {
     grid-template-columns: repeat(1, 1fr);
-    gap:1rem;
 }
-
+/*
 .visit-info {
     min-height:20rem;
     border:var(--border);
@@ -708,26 +715,23 @@ footer {
     border-radius:1rem;
     padding:2rem;
     overflow:hidden;
-}
+}*/
 
 .visit-info-img {
 
-    margin:2rem -2rem -2rem -2rem;
-        width:calc(100% + 4rem);
+    margin:1.5rem -1.5rem -1.5rem -1.5rem;
+        width:calc(100% + 3rem);
         height:100%;
         min-height:5rem;
         background-color:var(--background);
         border-top:var(--border);
-        border-bottom:var(--border);
         background-image:url('../images/location.jpg');
         background-size:cover;
         background-position:20% 50%;
 }
 
-.visit-info-container {
-    display:grid;
+.visit-info {
     grid-template-columns: 1fr;
-    gap:1rem;
 }
 
 .ticket {
@@ -775,7 +779,6 @@ footer {
     gap:1rem;
 }
 
-
     .day {
         border:var(--border);
         box-shadow: var(--box-shadow);
@@ -794,21 +797,6 @@ footer {
         .day:nth-of-type(5) {background:var(--purple);}
         .day:nth-of-type(6) {background:var(--pink);}
         .day:nth-of-type(7) {background:var(--green);}
-
-.b3 .card {
-        background-color:#fff;
-        box-shadow:none;
-    }
-
-.b3 .card h2 {
-    display:flex;
-    flex-wrap:wrap;
-    justify-content: space-between;
-}
-
-.b3 .visit-accessibility h2::after {content:'\ea8f';font-family: tabler-icons; color:var(--green);}
-.b3 .visit-food h2::after {content:'\fd2b';font-family: tabler-icons; color:var(--pink);}
-.b3 .visit-shop h2::after {content:'\f5f8';font-family: tabler-icons; color:var(--purple);}
 
 /* -- SUPPORT.HTML -- */
 .help {
@@ -888,11 +876,11 @@ footer {
             "home-info-text home-info-text";
     }
 
-    .b2 {
+    .grid-2 {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .b3 {
+    .grid-3 {
         grid-template-columns: repeat(1, 1fr);
     }
 
@@ -926,11 +914,11 @@ footer {
             "home-info-title home-info-img home-info-text home-info-text";
     }
 
-    .b2, .visit-info-container {
+    .grid-2 {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .b3 {
+    .grid-3 {
         grid-template-columns: repeat(3, 1fr);
     }
 
