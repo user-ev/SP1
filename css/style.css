@@ -162,39 +162,8 @@ header {
                 header nav ul li:nth-of-type(5) a {background: var(--green);}
 
                 header nav ul li a:hover {
-                    background-color: var(--background);
                     transform:translate(5px, 5px);
                     box-shadow:0px 0px 0px var(--cborder);
-                }
-
-                header nav ul li:nth-of-type(1) a::before {
-                    content:'\ef64';
-                    font-family:tabler-icons;
-                }
-
-                header nav ul li:nth-of-type(2) a::before {
-                    content:'\f07d';
-                    font-family:tabler-icons;
-                }
-
-                header nav ul li:nth-of-type(3) a::before {
-                    content:'\eb79';
-                    font-family:tabler-icons;
-                }
-
-                header nav ul li:nth-of-type(4) a::before {
-                    content:'\fd30';
-                    font-family:tabler-icons;
-                }
-
-                header nav ul li:nth-of-type(5) a::before {
-                    content:'\eb3d';
-                    font-family:tabler-icons;
-                }
-
-                header nav ul li:nth-of-type(6) a::before {
-                    content:'\eb3a';
-                    font-family:tabler-icons;
                 }
 
         .nav-button-icon {
@@ -255,6 +224,97 @@ section {
     padding:2rem;
 }
 
+/* -- card styling -- */
+
+.card {
+        position:relative;
+        display:flex;
+        flex-direction:column;
+        gap:1.5rem;
+        min-height:14rem;
+        padding:1.5rem;
+        border-radius:1rem;
+        border:var(--border);
+    }
+
+        /* -- card: interactive -- */
+        .card-int {
+            box-shadow:var(--box-shadow);
+            transition:all ease 0.3s;
+        }
+
+            .card-int:hover {
+                box-shadow:0px 0px 0px var(--cborder);
+                transform:translate(5px, 5px);
+            }
+
+            .card-int:hover::before {
+                box-shadow:0px 0px 0px var(--cborder);
+            }
+
+        .card-light {
+            background-color:var(--white);
+            color:var(--text-dark);
+        }
+
+            /* -- card-light accent text colours -- */
+            .card-light p b {
+                text-decoration: underline 1rem solid var(--yellow);
+                text-underline-offset: -0.75rem;
+                text-decoration-skip-ink: none;
+            }
+
+            .card-light p:nth-of-type(odd) b:nth-of-type(1) {text-decoration-color:var(--yellow);}
+            .card-light p:nth-of-type(odd) b:nth-of-type(2) {text-decoration-color:var(--purple);}
+            .card-light p:nth-of-type(odd) b:nth-of-type(3) {text-decoration-color:var(--green);}
+            .card-light p:nth-of-type(odd) b:nth-of-type(4) {text-decoration-color:var(--orange);}
+            .card-light p:nth-of-type(even) b:nth-of-type(1) {text-decoration-color:var(--pink);}
+            .card-light p:nth-of-type(even) b:nth-of-type(2) {text-decoration-color:var(--green);}
+            .card-light p:nth-of-type(even) b:nth-of-type(3) {text-decoration-color:var(--yellow);}
+            .card-light p:nth-of-type(even) b:nth-of-type(4) {text-decoration-color:var(--purple);}
+
+        .card-dark {
+            background-color:var(--black);
+            color:var(--text-light);
+        }
+
+            /* -- card-dark accent text colours -- */
+            .card-dark p:nth-of-type(odd) b:nth-of-type(1) {color:var(--orange);}
+            .card-dark p:nth-of-type(odd) b:nth-of-type(2) {color:var(--yellow);}
+            .card-dark p:nth-of-type(odd) b:nth-of-type(3) {color:var(--purple);}
+            .card-dark p:nth-of-type(odd) b:nth-of-type(4) {color:var(--pink);}
+            .card-dark p:nth-of-type(even) b:nth-of-type(1) {color:var(--green);}
+            .card-dark p:nth-of-type(even) b:nth-of-type(2) {color:var(--pink);}
+            .card-dark p:nth-of-type(even) b:nth-of-type(3) {color:var(--purple);}
+            .card-dark p:nth-of-type(even) b:nth-of-type(4) {color:var(--yellow);}
+
+    /* -- text styling -- */
+    .text {
+        display:flex;
+        flex-direction: column;
+        gap:1rem;
+    }
+
+    /* -- text sticks to bottom of card -- */
+    .card-text {
+        margin-top:auto;
+        margin-bottom:0;
+    }
+
+    .card h2 {
+        display:flex;
+        flex-wrap:wrap;
+        justify-content: space-between;
+    }
+
+    /* -- grid general -- */
+    .grid {
+        display:grid;
+        gap:1rem;
+    }
+
+/* -- ribbons -- */
+
 .ribbon {
     height:auto;
     max-width:100vw;
@@ -276,66 +336,30 @@ section {
         .ribbon p b {font-family: var(--font-mono);}
 
 .hero-cards {
-    display:grid;
     grid-template-columns: 1fr 1fr;
-    gap:1rem;
     grid-template-areas:
-        "explore explore"
-        "exhibit exhibit"
-        "event star"
-        "burst hours";
+        "hero-explore hero-explore"
+        "hero-exhibit hero-exhibit"
+        "hero-event   hero-rocket"
+        "hero-planet  hero-hours";
 }
 
-.explore { grid-area: explore; background:var(--green); }
-.card-exhibit { grid-area: exhibit; background:var(--yellow); }
-.star { grid-area: star; background:var(--red); }
-.burst { grid-area: burst; background:var(--orange); }
-.event {grid-area: event; background:var(--pink);}
-.hours { grid-area: hours; background:var(--purple); }
+.hero-explore {grid-area:hero-explore; background-color:var(--green);}
+.hero-exhibit {grid-area:hero-exhibit; background-color:var(--yellow);}
+.hero-rocket {grid-area:hero-rocket; background-color:var(--red);}
+.hero-planet {grid-area:hero-planet; background-color:var(--orange);}
+.hero-event {grid-area:hero-event; background-color:var(--pink);}
+.hero-hours {grid-area:hero-hours; background-color:var(--purple);}
 
-    .card {
-        position:relative;
-        display: flex;
-        flex-direction: column;
-        gap:1.5rem;
-        min-height: 14rem;
-        padding: 1.5rem;
-        border-radius: 1rem;
-        border:var(--border);
-    }
-
-    .card-int {
-        box-shadow:var(--box-shadow);
-        transition:all ease 0.3s;
-    }
-
-    /* 
-    .card w general styling
-    .card-light with b accents with black bg glow
-    .card-dark with b accents with colourful bg glow
-    .card-int interactive with hover states
-    */
-
-        .card-light {
-            background-color:var(--white);
-            color:var(--text-dark);
-        }
-
-        .card-dark {
-            background-color:var(--black);
-            color:var(--text-light);
-        }
-
-        .star, .burst {
+        .card-icon {
             align-items:center;
             justify-content:center;
         }
 
-        .star {color:var(--red);}
-        .burst {color:var(--orange);}
+        .hero-rocket {color:var(--red);}
+        .hero-planet {color:var(--orange);}
 
-        .star::before,
-        .burst::before {
+        .card-icon::before {
             content:'';
             position:absolute;
             z-index:1;
@@ -347,8 +371,7 @@ section {
             background-repeat:no-repeat;
         }
 
-        .star .ti,
-        .burst .ti {
+        .card-icon .ti{
             font-size:4rem;
             z-index:2;
         }
@@ -372,8 +395,6 @@ section {
         justify-content:center;
         transition:all ease 0.3s;
     }
-
-        
 
     .card-img-wide {
         margin:0 -1.5rem;
@@ -404,84 +425,6 @@ section {
         margin-top: auto;
         margin-bottom: 0;
         }
-
-        /*.hero-cards .card:hover,
-        .exhibit-text-highlight:hover,*/
-        .card-int:hover {
-            box-shadow:0px 0px 0px var(--cborder);
-            transform:translate(5px, 5px);
-        }
-
-        /*.hero-cards .card:hover::before,
-        .exhibit-text-highlight:hover::after,*/
-        .card-int:hover::before {
-            box-shadow:0px 0px 0px var(--cborder);
-        }
-/* -- text styling -- */
-
-.text {
-    display:flex;
-    flex-direction: column;
-    gap:1rem;
-}
-
-.card-text {
-    margin-top:auto;
-    margin-bottom:0;
-}
-
-.card h2 {
-    display:flex;
-    flex-wrap:wrap;
-    justify-content: space-between;
-}
-/*
-.text p:nth-of-type(1) b:nth-of-type(1) {color:var(--yellow);text-shadow:var(--text-shadow) var(--yellow);}
-.text p:nth-of-type(1) b:nth-of-type(2) {color:var(--purple);text-shadow:var(--text-shadow) var(--purple);}
-.text p:nth-of-type(2) b:nth-of-type(1) {color:var(--green);text-shadow:var(--text-shadow) var(--green);}
-.text p:nth-of-type(2) b:nth-of-type(2) {color:var(--pink);text-shadow:var(--text-shadow) var(--pink);}
-.text p:nth-of-type(3) b:nth-of-type(1) {color:var(--orange);text-shadow:var(--text-shadow) var(--orange);}
-.text p:nth-of-type(3) b:nth-of-type(2) {color:var(--yellow);text-shadow:var(--text-shadow) var(--yellow);}
-.text p:nth-of-type(4) b:nth-of-type(1) {color:var(--red);text-shadow:var(--text-shadow) var(--red);}
-.text p:nth-of-type(4) b:nth-of-type(2) {color:var(--purple);text-shadow:var(--text-shadow) var(--purple);}
-
-.card-dark p:nth-of-type(1) b:nth-of-type(1) {color:var(--yellow);text-shadow:var(--text-shadow) var(--yellow);}
-.card-dark p:nth-of-type(1) b:nth-of-type(2) {color:var(--purple);text-shadow:var(--text-shadow) var(--purple);}
-.card-dark p:nth-of-type(2) b:nth-of-type(1) {color:var(--green);text-shadow:var(--text-shadow) var(--green);}
-.card-dark p:nth-of-type(2) b:nth-of-type(2) {color:var(--pink);text-shadow:var(--text-shadow) var(--pink);}
-.card-dark p:nth-of-type(3) b:nth-of-type(1) {color:var(--orange);text-shadow:var(--text-shadow) var(--orange);}
-.card-dark p:nth-of-type(3) b:nth-of-type(2) {color:var(--yellow);text-shadow:var(--text-shadow) var(--yellow);}
-.card-dark p:nth-of-type(4) b:nth-of-type(1) {color:var(--red);text-shadow:var(--text-shadow) var(--red);}
-.card-dark p:nth-of-type(4) b:nth-of-type(2) {color:var(--purple);text-shadow:var(--text-shadow) var(--purple);}
-
-.text p:nth-of-type(1) b:nth-of-type(1) {color:var(--yellow);}
-.text p:nth-of-type(1) b:nth-of-type(2) {color:var(--purple);}
-.text p:nth-of-type(2) b:nth-of-type(1) {color:var(--green);}
-.text p:nth-of-type(2) b:nth-of-type(2) {color:var(--pink);}
-.text p:nth-of-type(3) b:nth-of-type(1) {color:var(--orange);}
-.text p:nth-of-type(3) b:nth-of-type(2) {color:var(--yellow);}
-.text p:nth-of-type(4) b:nth-of-type(1) {color:var(--red);}
-.text p:nth-of-type(4) b:nth-of-type(2) {color:var(--purple);}*/
-
-.card-light p b {text-decoration: underline 1rem solid var(--yellow); text-underline-offset: -0.75rem;text-decoration-skip-ink: none;}
-
-.card-light p:nth-of-type(odd) b:nth-of-type(1) {text-decoration-color:var(--yellow);}
-.card-light p:nth-of-type(odd) b:nth-of-type(2) {text-decoration-color:var(--purple);}
-.card-light p:nth-of-type(odd) b:nth-of-type(3) {text-decoration-color:var(--green);}
-.card-light p:nth-of-type(odd) b:nth-of-type(4) {text-decoration-color:var(--orange);}
-.card-light p:nth-of-type(even) b:nth-of-type(1) {text-decoration-color:var(--pink);}
-.card-light p:nth-of-type(even) b:nth-of-type(2) {text-decoration-color:var(--green);}
-.card-light p:nth-of-type(even) b:nth-of-type(3) {text-decoration-color:var(--yellow);}
-.card-light p:nth-of-type(even) b:nth-of-type(4) {text-decoration-color:var(--purple);}
-
-.card-dark p:nth-of-type(odd) b:nth-of-type(1) {color:var(--orange);}
-.card-dark p:nth-of-type(odd) b:nth-of-type(2) {color:var(--yellow);}
-.card-dark p:nth-of-type(odd) b:nth-of-type(3) {color:var(--purple);}
-.card-dark p:nth-of-type(odd) b:nth-of-type(4) {color:var(--pink);}
-.card-dark p:nth-of-type(even) b:nth-of-type(1) {color:var(--green);}
-.card-dark p:nth-of-type(even) b:nth-of-type(2) {color:var(--pink);}
-.card-dark p:nth-of-type(even) b:nth-of-type(3) {color:var(--purple);}
-.card-dark p:nth-of-type(even) b:nth-of-type(4) {color:var(--yellow);}
 
 /* -- home info -- */
 
@@ -520,7 +463,7 @@ section {
     display: flex;
     flex-wrap:wrap;
     align-items:center;
-    
+
 }
 
 .home-info-text {
@@ -887,7 +830,7 @@ footer {
     grid-template-areas:
     "card-img card-img"
     "card-support card-support"
-    "card-icon card-img-2"
+    "card-icon2 card-img-2"
     "card-volunteer card-volunteer"
     "card-img-3 card-img-3"
     "card-internship card-internship";
@@ -897,7 +840,7 @@ footer {
 .card-volunteer {grid-area:card-volunteer;}
 .card-internship {grid-area:card-internship;}
 .card-img {grid-area:card-img;background-image:url('https://images.unsplash.com/photo-1636403034061-f6f09b51bc36?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'); background-size:cover;}
-.card-icon {grid-area:card-icon;}
+.card-icon2 {grid-area:card-icon2;}
 .card-img-2 {grid-area:card-img-2;background-image:url('https://images.unsplash.com/photo-1650668013068-b6f089548e26?q=80&w=1674&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'); background-size:cover;}
 .card-img-3 {grid-area:card-img-3;background-image:url('../images/location.jpg'); background-size:cover;}
 
@@ -931,9 +874,9 @@ footer {
     .hero-cards {
         grid-template-columns: repeat(3, 1fr);
         grid-template-areas:
-        "explore explore exhibit"
-        "event   event   exhibit"
-        "star    hours   burst";
+        "hero-explore   hero-explore  hero-exhibit"
+        "hero-event     hero-event    hero-exhibit"
+        "hero-rocket    hero-hours    hero-planet";
     }
 
     .home-info {
@@ -971,8 +914,8 @@ footer {
     .hero-cards {
         grid-template-columns: repeat(4, 1fr);
         grid-template-areas:
-        "explore explore exhibit star"
-        "burst   event   exhibit hours";
+        "hero-explore hero-explore hero-exhibit hero-rocket"
+        "hero-planet  hero-event   hero-exhibit hero-hours";
     }
 
     .home-info {
@@ -997,7 +940,7 @@ footer {
         grid-template-columns: repeat(4, 1fr);
         grid-template-areas:
         "card-support card-support card-img card-img"
-        "card-icon card-volunteer card-volunteer card-img-2"
+        "card-icon2 card-volunteer card-volunteer card-img-2"
         "card-img-3 card-img-3 card-internship card-internship";
     }
 
