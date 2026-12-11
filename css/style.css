@@ -510,10 +510,6 @@ section {
     background-image:url('../images/explore-2.jpg');
 }
 
-.home-explore-kids h3::after {content:'\ed2d';font-family: tabler-icons; color:var(--purple);}
-.home-explore-teachers h3::after {content:'\ecf7';font-family: tabler-icons; color:var(--green);}
-.home-explore-researchers h3::after {content:'\ef84';font-family: tabler-icons; color:var(--red);}
-
 /* -- EXHIBITIONS.HTML -- */
 /* -- exhibition spaces -- */
 .tabs {
