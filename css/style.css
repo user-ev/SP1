@@ -28,7 +28,7 @@ a {
 }
 
     p a {
-        text-decoration: 2px underline wavy var(--purple);
+        text-decoration: 2px underline solid var(--green);
     }
 
 h1 {
@@ -246,12 +246,14 @@ section {
 
     /* -- card: interactive -- */
     .card-int,
+    .ribbon a,
     .day {
         box-shadow:var(--box-shadow);
         transition:all ease 0.3s;
     }
 
         .card-int:hover,
+        .ribbon a:hover,
         .day:hover {
             box-shadow:0px 0px 0px var(--cborder);
             transform:translate(5px, 5px);
@@ -270,22 +272,6 @@ section {
         background-color:var(--white);
         color:var(--text-dark);
     }
-
-    /* -- card-light accent text colours -- */
-    .card-light p b {
-        text-decoration: underline 1rem solid var(--yellow);
-        text-underline-offset: -0.75rem;
-        text-decoration-skip-ink: none;
-    }
-
-        .card-light p:nth-of-type(odd) b:nth-of-type(1) {text-decoration-color:var(--yellow);}
-        .card-light p:nth-of-type(odd) b:nth-of-type(2) {text-decoration-color:var(--purple);}
-        .card-light p:nth-of-type(odd) b:nth-of-type(3) {text-decoration-color:var(--green);}
-        .card-light p:nth-of-type(odd) b:nth-of-type(4) {text-decoration-color:var(--orange);}
-        .card-light p:nth-of-type(even) b:nth-of-type(1) {text-decoration-color:var(--pink);}
-        .card-light p:nth-of-type(even) b:nth-of-type(2) {text-decoration-color:var(--green);}
-        .card-light p:nth-of-type(even) b:nth-of-type(3) {text-decoration-color:var(--yellow);}
-        .card-light p:nth-of-type(even) b:nth-of-type(4) {text-decoration-color:var(--purple);}
 
     .card-dark {
         background-color:var(--black);
@@ -384,12 +370,25 @@ section {
         width:auto;
         display:flex;
         align-items:center;
-        justify-content: center;
+        justify-content:center;
         flex-wrap:wrap;
         gap:0.5rem;
     }
 
-        .ribbon p b {font-family: var(--font-mono);}
+    .ribbon-yellow {background-color:var(--yellow);}
+    .ribbon a {
+        display:flex;
+        align-items:center;
+        gap:0.5rem;
+        text-decoration:none;
+        margin-left:1rem;
+        font-weight:700;
+        border:var(--border);
+        border-radius:2rem;
+        padding:0.25rem 1rem;
+        background-color:var(--white);
+        box-shadow:var(--box-shadow);
+    }
 
 .hero-cards {
     grid-template-columns: 1fr 1fr;
