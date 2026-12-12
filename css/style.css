@@ -645,38 +645,30 @@ section {
 /* -- NEWS.HTML -- */
 /* news */
 .cal {
-    width:100vw;
-    max-width:1440px;
-    padding:0 1.5rem;
-    display:flex;
-    flex-wrap:wrap;
-
+    gap:2rem;
 }
 
-    .cal .item {
-        max-width:600px;
-        display:grid;
-        grid-template-columns: 10rem 1fr;
-        gap:1rem;
+    .cal .card {
+        margin:auto;
+        max-width:40rem;
+        width:100%;
     }
 
-        .item-date {
+        .cal-date {
+            width:100%;
+            height:2.5rem;
             background-color: var(--yellow);
             border:var(--border);
             box-shadow:var(--box-shadow);
-            border-radius:1rem;
-            display:flex;
-            flex-direction:column;
-            align-items:center;
-            justify-content:center;
+            border-radius:2rem;
             font-family: var(--font-mono);
-            padding:1rem 0;
+            font-weight:700;
+            text-align:center;
+            padding:0.5rem 1rem;
         }
 
-            .item-date b {
-                font-size:2.5rem;
-                line-height:2rem;
-            }
+        .cal-date:nth-of-type(3) {background-color: var(--pink);}
+        .cal-date:nth-of-type(5) {background-color: var(--green);}
 
 /* footer */
 footer {
@@ -851,6 +843,11 @@ footer {
 
     .grid-3 {
         grid-template-columns: repeat(1, 1fr);
+    }
+
+    .cal-date {
+        margin:auto;
+        width:auto;
     }
 
     .visit-days {
