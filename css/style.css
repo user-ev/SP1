@@ -112,6 +112,9 @@ header {
         color:var(--background);
     }
 
+    .nav-logo, header:hover .nav-logo-hover {display:block;}
+    .nav-logo-hover, header:hover .nav-logo {display:none;}
+/*
         .header-logo span {
             max-width:8.5rem;
             height:auto;
@@ -131,7 +134,7 @@ header {
 
         header:hover .header-logo .ti {
             border:2px solid var(--purple);
-        }
+        } */
 
     header nav {
         position:fixed;
