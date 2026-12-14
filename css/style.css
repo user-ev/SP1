@@ -489,7 +489,7 @@ footer {
     min-height:20rem;
     border-radius:1rem;
     border:var(--border);
-    background-image: url('../images/home-info-3.jpg');
+    background-image: url('../images/home-info.jpg');
     background-size:cover;
     background-position:center center;
 }
@@ -794,7 +794,7 @@ footer {
 
 .support-img {
     grid-area:support-img;
-    background-image:url('https://images.unsplash.com/photo-1636403034061-f6f09b51bc36?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');
+    background-image:url('../images/support.jpg');
 }
 
 .volunteer-icon {
