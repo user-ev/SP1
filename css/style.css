@@ -91,41 +91,25 @@ header {
     border-radius:0 0 2rem 2rem;
 }
 
-    header img {
-        width:173px;
-        height:46px;
+    .header-logo img {
+        width:125px;
+        height:47px;
     }
 
     .header-logo {
         width:auto;
         height:100%;
         padding:0 2rem 0 0;
-        border-right:2px solid var(--background);
         display:flex;
         align-items:center;
         justify-content: flex-start;
         gap:1rem;
-        font-family: var(--font-mono);
         font-size:2rem;
-        line-height:1.5rem;
-        font-weight:700;
         color:var(--background);
     }
 
-    .nav-logo, header:hover .nav-logo-hover {display:block;}
-    .nav-logo-hover, header:hover .nav-logo {display:none;}
-
-        .header-logo span {
-            max-width:8.5rem;
-            height:auto;
-            text-decoration:underline 25% wavy transparent;
-            text-underline-offset: -50%;
-            text-decoration-skip-ink: none;
-        }
-
-        header:hover .header-logo span {
-            text-decoration:underline 25% wavy var(--green);
-        }
+    .header-logo .logo, header:hover .header-logo .logo-hover {display:block;}
+    .header-logo .logo-hover, header:hover .header-logo .logo {display:none;}
 
         .header-logo .ti {
             border:2px solid transparent;
