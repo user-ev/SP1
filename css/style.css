@@ -261,12 +261,14 @@ section {
 
         .card-int:hover,
         a.button:hover,
-        .day:hover {
+        .day:hover,
+        .exhibit-text-highlight:hover {
             box-shadow:0px 0px 0px var(--cborder);
             transform:translate(5px, 5px);
         }
 
-        .card-int:hover::before {
+        .card-int:hover::before,
+        .exhibit-text-highlight:hover::before {
             box-shadow:0px 0px 0px var(--cborder);
         }
 
@@ -544,6 +546,7 @@ footer {
 
 /* -- EXHIBITIONS.HTML -- */
 /* -- exhibition spaces -- */
+
 .tabs {
     position: relative;
     margin-bottom:2rem;
@@ -556,26 +559,29 @@ footer {
 
     flex-wrap:wrap;
 }
-.radio {display:none;}
-.tab {
-    height:auto;
-    cursor:pointer;
-    font-weight:700;
-    font-family: var(--font-mono);
-    padding:0.5rem 1rem 0.5rem 1rem;
-    border:var(--border);
-    box-shadow:var(--box-shadow);
-    border-radius:2rem;
-    display:flex;
-    align-items:center;
-    gap:0.5rem;
-}
 
-.tab:nth-of-type(1) {background:var(--yellow);}
-.tab:nth-of-type(2) {background:var(--pink);}
-.tab:nth-of-type(3) {background:var(--purple);}
-.tab:nth-of-type(4) {background:var(--orange);}
-.tab:nth-of-type(5) {background:var(--green);}
+    .radio {display:none;}
+
+    /* tab buttons */
+    .tab {
+        height:auto;
+        cursor:pointer;
+        font-weight:700;
+        font-family: var(--font-mono);
+        padding:0.5rem 1rem 0.5rem 1rem;
+        border:var(--border);
+        box-shadow:var(--box-shadow);
+        border-radius:2rem;
+        display:flex;
+        align-items:center;
+        gap:0.5rem;
+    }
+
+        .tab:nth-of-type(1) {background:var(--yellow);}
+        .tab:nth-of-type(2) {background:var(--pink);}
+        .tab:nth-of-type(3) {background:var(--purple);}
+        .tab:nth-of-type(4) {background:var(--orange);}
+        .tab:nth-of-type(5) {background:var(--green);}
 
 .tabs-content {
     position:relative;
@@ -598,24 +604,27 @@ footer {
     #content-robotics {background:var(--orange);}
     #content-ecology {background:var(--green);}
 
-.tabs-content article {display:none;}
+    /* hide all tabs content articles */
+    .tabs-content article {display:none;}
 
-#cosmology:checked ~ .tabs-content #content-cosmology,
-#evolution:checked ~ .tabs-content #content-evolution,
-#biology:checked ~ .tabs-content #content-biology,
-#robotics:checked ~ .tabs-content #content-robotics,
-#ecology:checked ~ .tabs-content #content-ecology {
-  display:block;
-}
+    /* show tab content article linked to tab button */
+    #cosmology:checked ~ .tabs-content #content-cosmology,
+    #evolution:checked ~ .tabs-content #content-evolution,
+    #biology:checked ~ .tabs-content #content-biology,
+    #robotics:checked ~ .tabs-content #content-robotics,
+    #ecology:checked ~ .tabs-content #content-ecology {
+        display:block;
+    }
 
-#cosmology:checked ~ .tabs #tab-cosmology,
-#evolution:checked ~ .tabs #tab-evolution,
-#biology:checked ~ .tabs #tab-biology,
-#robotics:checked ~ .tabs #tab-robotics,
-#ecology:checked ~ .tabs #tab-ecology {
-  box-shadow:0 0 0 var(--cborder);
-  transform:translate(5px, 5px);
-}
+    /* remove shadow on active tab button */
+    #cosmology:checked ~ .tabs #tab-cosmology,
+    #evolution:checked ~ .tabs #tab-evolution,
+    #biology:checked ~ .tabs #tab-biology,
+    #robotics:checked ~ .tabs #tab-robotics,
+    #ecology:checked ~ .tabs #tab-ecology {
+        box-shadow:0 0 0 var(--cborder);
+        transform:translate(5px, 5px);
+    }
 
     .exhibit-content {
         grid-template-columns:1fr;
@@ -631,7 +640,6 @@ footer {
     .exhibit-content img {
         grid-area:exhibit-img;
         max-width:100%;
-        margin:auto;
         border-radius:1rem;
         border:var(--border);
     }
@@ -644,7 +652,7 @@ footer {
         position:relative;
         margin-top:2rem;
         display:inline-block;
-        width:auto;
+        width:calc(100% - 1rem);
         background-color: var(--background);
         border:var(--border);
         border-radius:1rem;
@@ -652,22 +660,6 @@ footer {
         box-shadow:var(--box-shadow);
         transition:all ease 0.3s;
     }
-
-    .exhibit-img {
-        position:relative;
-        height:100%;
-    }
-
-        .exhibit-img img {
-            width:55%;
-            height:auto;
-            aspect-ratio: 1/1;
-            border-radius: 1rem;
-            border:var(--border);
-        }
-
-            .exhibit-img img:first-of-type {margin-top:0;margin-left:45%;}
-            .exhibit-img img:last-of-type {margin-top:-20%;margin-left:0;}
 
 /* -- NEWS.HTML -- */
 /* news */
