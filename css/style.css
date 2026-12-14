@@ -383,8 +383,9 @@ section {
     grid-template-areas:
         "hero-explore hero-explore"
         "hero-exhibit hero-exhibit"
-        "hero-event   hero-rocket"
-        "hero-planet  hero-hours";
+        "hero-event   hero-event"
+        "hero-rocket  hero-planet"
+        "hero-hours   hero-hours";
 }
 
 .hero-explore {grid-area:hero-explore; background-color:var(--green);}
