@@ -27,7 +27,13 @@ a {
     color:var(--text-dark);
 }
 
-    p a {
+    .card-dark a {
+        color:var(--text-light);
+        text-decoration: 2px underline solid var(--pink);
+    }
+
+    .card-light a {
+        color:var(--text-dark);
         text-decoration: 2px underline solid var(--green);
     }
 
