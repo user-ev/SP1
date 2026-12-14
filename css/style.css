@@ -386,7 +386,7 @@ footer {
     .footer-hours {grid-area:footer-hours;}
     .footer-social {grid-area:footer-social;}
 
-    footer h4 {
+    .footer-title {
         font-family: var(--font-mono);
         font-size:1.1rem;
     }
@@ -416,6 +416,7 @@ footer {
 .ribbon {
     height:auto;
     max-width:100vw;
+    padding:2rem;
     font-size:1.1rem;
     background-color: var(--green);
     border-top:var(--border);
@@ -547,6 +548,7 @@ footer {
 
 /* -- EXHIBITIONS.HTML -- */
 /* -- exhibition spaces -- */
+.exhibitions h1 {margin-bottom:2rem;}
 
 .tabs {
     position: relative;
@@ -723,14 +725,13 @@ footer {
     font-family: var(--font-mono);
     display:flex;
     flex-direction:column;
-    
-  mask:
-    radial-gradient(circle 1rem at top left,     #0000 98%, #000) top left,
-    radial-gradient(circle 1rem at top right,    #0000 98%, #000) top right,
-    radial-gradient(circle 1rem at bottom left,  #0000 98%, #000) bottom left,
-    radial-gradient(circle 1rem at bottom right, #0000 98%, #000) bottom right;
-  mask-size: 51% 51%;
-  mask-repeat: no-repeat;
+    mask:
+        radial-gradient(circle 1rem at top left,     #0000 98%, #000) top left,
+        radial-gradient(circle 1rem at top right,    #0000 98%, #000) top right,
+        radial-gradient(circle 1rem at bottom left,  #0000 98%, #000) bottom left,
+        radial-gradient(circle 1rem at bottom right, #0000 98%, #000) bottom right;
+    mask-size: 51% 51%;
+    mask-repeat: no-repeat;
 }
 
     .ticket b {
