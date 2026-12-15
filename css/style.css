@@ -273,11 +273,6 @@ section {
             box-shadow:0px 0px 0px var(--cborder);
         }
 
-    .card-img {
-        background-size:cover;
-        background-position:center center;
-    }
-
     .card-light {
         background-color:var(--white);
         color:var(--text-dark);
@@ -388,7 +383,8 @@ footer {
 
     .footer-title {
         font-family: var(--font-mono);
-        font-size:1.1rem;
+        font-size:1.2rem;
+        font-weight:700;
     }
     .footer-links {
         display:flex;
@@ -451,12 +447,9 @@ footer {
         width:calc(100% + 3rem);
         height:100%;
         min-height:5rem;
-        background-color:var(--background);
         border-top:var(--border);
         border-bottom:var(--border);
-        background-image:url('../images/planets.jpg');
-        background-size:cover;
-        background-position:20% 50%;
+        object-fit: cover;
     }
 
     .card-img-round {
@@ -464,11 +457,8 @@ footer {
         width:4rem;
         height:4rem;
         border-radius:2rem;
-        background-color:var(--background);
         border:var(--border);
-        background-image:url('../images/prof.jpg');
-        background-size:cover;
-        background-position:20% 50%;
+        object-fit: cover;
     }
 
 /* -- home info -- */
@@ -481,19 +471,17 @@ footer {
         "home-info-text";
 }
 
-.home-info-img {grid-area:home-info-img;}
+.home-info img {grid-area:home-info-img;}
 .home-info h3 {grid-area:home-info-title;}
 .home-info-text {grid-area:home-info-text;}
 
-.home-info-img {
+.home-info img {
     width:100%;
-    height:auto;
+    height:100%;
     min-height:20rem;
     border-radius:1rem;
     border:var(--border);
-    background-image: url('../images/home-info.jpg');
-    background-size:cover;
-    background-position:center center;
+    object-fit: cover;
 }
 
 .home-info h3 {
@@ -534,16 +522,24 @@ footer {
 .home-explore-teachers {grid-area:explore-teachers;}
 .home-explore-researchers {grid-area:explore-researchers;}
 
+.home-explore img {
+    width:100%;
+    min-height:10rem;
+    max-height:14rem;
+    object-fit: cover;
+    border-radius:1rem;
+    border:var(--border);
+}
+
 .home-explore-img-large {
     grid-area:explore-img-large;
-    min-height:12rem;
-    background-image:url('../images/explore-1.jpg');
+    background-image: url('../images/explore-1.jpg');
+    background-size:cover;
+    background-position:center center;
 }
 
 .home-explore-img-small {
     grid-area:explore-img-small;
-    min-height:12rem;
-    background-image:url('../images/explore-2.jpg');
 }
 
 /* -- EXHIBITIONS.HTML -- */
@@ -699,20 +695,13 @@ footer {
 }
 
 .visit-info-img {
-    margin:1.5rem -1.5rem -1.5rem -1.5rem;
+    margin:auto -1.5rem -1.5rem -1.5rem;
     width:calc(100% + 3rem);
-    height:100%;
-    min-height:5rem;
+    max-height:15rem;
     background-color:var(--background);
     border-top:var(--border);
-    background-image:url('../images/location.jpg');
-    background-size:cover;
-    background-position:20% 50%;
     border-radius:0 0 1rem 1rem;
-}
-
-.visit-info {
-    grid-template-columns: 1fr;
+    object-fit: cover;
 }
 
 .ticket {
@@ -790,29 +779,25 @@ footer {
     "internship internship";
 }
 
+.help img {
+    border:var(--border);
+    border-radius:1rem;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
 .support {grid-area:support;}
 .volunteer {grid-area:volunteer;}
 .internship {grid-area:internship;}
-
-.support-img {
-    grid-area:support-img;
-    background-image:url('../images/support.jpg');
-}
+.support-img {grid-area:support-img;}
+.volunteer-img {grid-area:volunteer-img;}
+.internship-img {grid-area:internship-img;}
 
 .volunteer-icon {
     grid-area:volunteer-icon;
     background-color:var(--green);
     color:var(--green);
-}
-
-.volunteer-img {
-    grid-area:volunteer-img;
-    background-image:url('https://images.unsplash.com/photo-1650668013068-b6f089548e26?q=80&w=1674&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');
-}
-
-.internship-img {
-    grid-area:internship-img;
-    background-image:url('../images/location.jpg');
 }
 
 
@@ -906,14 +891,13 @@ footer {
 
     .home-explore {
         grid-template-columns: 1fr 1fr 1fr;
+        align-items:stretch;
         grid-template-areas: 
         "explore-kids explore-img-large explore-img-large"
         "explore-kids explore-teachers explore-researchers"
         "explore-kids explore-teachers explore-img-small";
         grid-template-rows: min-content;
     }
-
-    .home-explore .card-img {min-height:6rem;}
 }
 
 /* -- desktop -- */
