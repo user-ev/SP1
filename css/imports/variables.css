@@ -1,8 +1,5 @@
 :root {
     /* colours */
-    --header:#60554B;
-    --header-text:#EDEDED;
-
     --background:#F6E7D4;
     --background-grid:#FEF9F3;
 
@@ -13,16 +10,8 @@
     --pink:#FFBAB5;
     --green:#ACCE74;
 
-    --rgb-red:254,96,96;
-    --rgb-orange:255,156,26;
-    --rgb-yellow:255,197,73;
-    --rgb-purple:186,172,244;
-    --rgb-pink:255,186,181;
-    --rgb-green:172,206,116;
-
     --text-light:#EDEDED;
     --text-dark:#000000;
-    --text-shadow:0 0 8px;
     
     --white:#FFFFFF;
     --black:#2b2c2d;
